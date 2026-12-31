@@ -1,0 +1,2 @@
+* text=auto eol=lf
+notes/*.md merge=union

@@ -1,0 +1,8 @@
+# Cross-Cluster Lessons Learned
+
+- 2026-12-30 [ssh]: `$HOME` inside a double-quoted `ssh "..."` command expands on the local machine -> wrap in single quotes or escape as `\$HOME`
+- 2026-12-31 [curl]: `curl` without timeouts can hang for minutes on an unresponsive host, blocking download queues -> always pass `--connect-timeout` and `--speed-limit`/`--speed-time`
+- 2026-12-31 [storage]: Before downloading large public datasets, check shared/read-only dataset directories on the cluster first to avoid duplicating data in home
+- 2026-12-31 [powershell]: For remote shell loops from PowerShell, pass SSH commands in a single-quoted here-string (`@' ... '@ | ssh ...`); interpolating remote `$variables` in double quotes corrupts the command
+- 2026-12-31 [powershell]: PowerShell `-match`/`-notmatch` on captured SSH output arrays returns filtered elements rather than a scalar boolean -> join the output (`-join "\n"`) before checking job state
+- 2026-12-31 [nfs]: `df` reports total filesystem space, not per-user NFS quota -> probe writable space with `fallocate` (and delete the test file) before large downloads

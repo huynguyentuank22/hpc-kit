@@ -1,0 +1,3 @@
+# Keep cluster-specific notes local so hostnames, accounts, and paths are never committed
+notes/*.md
+!notes/lessons.md
